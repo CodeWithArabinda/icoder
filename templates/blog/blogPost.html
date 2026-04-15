@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% load extras %}
+
+{% block title %} {{post.title}} {% endblock title %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <!-- Article Header -->
+            <header class="mb-5">
+                <span class="blog-tag">Article</span>
+                <h1 class="display-4 fw-bold mb-3">{{post.title}}</h1>
+                <div class="d-flex align-items-center gap-3 text-secondary">
+                    <img src="https://ui-avatars.com/api/?name={{post.author}}&background=8338ec&color=fff&rounded=true"
+                        width="40" alt="author">
+                    <div>
+                        <div class="fw-bold text-light">By {{post.author}}</div>
+                        <div class="small">{{post.timeStamp}}</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Article Content -->
+            <article class="glass-card p-4 p-md-5 mb-5 fs-5 lh-lg">
+                {{post.content|safe}}
+            </article>
+
+            <hr class="my-5 border-secondary opacity-25">
+
+            <!-- Comments Section -->
+            <section class="comments-section">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h3 mb-0">Rituals ({{comments.count}})</h2>
+                    <span class="text-secondary small">Join the conversation</span>
+                </div>
+
+                {% if user.is_authenticated %}
+                <div class="glass-card p-4 mb-5">
+                    <h5 class="mb-3">Post a Comment</h5>
+                    <form action="/blog/postComment" method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <textarea class="form-control" name="comment" rows="3"
+                                placeholder="Share your wisdom..."></textarea>
+                        </div>
+                        <input type="hidden" name="postSno" value="{{post.sno}}">
+                        <input type="hidden" name="parentSno" value="">
+                        <button type="submit" class="btn btn-premium px-4">Cast Spell</button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="alert alert-dark glass text-center mb-5">
+                    Please <a href="#" class="text-primary text-decoration-none" data-bs-toggle="modal"
+                        data-bs-target="#loginModal">login</a> to post a comment
+                </div>
+                {% endif %}
+
+                <!-- Comment List -->
+                <div class="comment-list">
+                    {% for comment in comments %}
+                    <div class="mb-4">
+                        <div class="d-flex gap-3">
+                            <img src="https://ui-avatars.com/api/?name={{comment.user.username}}&background=random&color=fff&rounded=true"
+                                width="48" height="48" alt="user">
+                            <div class="flex-grow-1">
+                                <div class="glass-card p-3 mb-2">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="fw-bold">{{comment.user.username}}</span>
+                                        <span class="blog-date small">{{comment.timestamp|naturaltime}}</span>
+                                    </div>
+                                    <p class="mb-0 text-secondary">{{comment.comment}}</p>
+                                </div>
+
+                                <div class="ms-2">
+                                    <button class="btn btn-sm btn-link text-primary text-decoration-none p-0 mb-2"
+                                        type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#replyBox{{comment.sno}}">
+                                        <i class="fas fa-reply me-1 small"></i> Reply
+                                    </button>
+
+                                    <!-- Reply Box -->
+                                    <div class="collapse" id="replyBox{{comment.sno}}">
+                                        <div class="glass-card p-3 my-2 border-primary border-opacity-25">
+                                            <form action="/blog/postComment" method="post">
+                                                {% csrf_token %}
+                                                <div class="mb-2">
+                                                    <input type="text" class="form-control form-control-sm"
+                                                        name="comment" placeholder="Your reply...">
+                                                    <input type="hidden" name="parentSno" value="{{comment.sno}}">
+                                                    <input type="hidden" name="postSno" value="{{post.sno}}">
+                                                </div>
+                                                <button type="submit" class="btn btn-premium btn-sm">Reply</button>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <!-- Replies -->
+                                    <div class="replies mt-3 ps-3 border-start border-secondary border-opacity-25">
+                                        {% for reply in replyDict|get_val:comment.sno %}
+                                        <div class="glass-card p-2 mb-2 bg-transparent">
+                                            <div class="d-flex justify-content-between mb-1 px-2">
+                                                <span class="small fw-bold">{{reply.user.username}}</span>
+                                                <span
+                                                    class="blog-date tiny opacity-50">{{reply.timestamp|naturaltime}}</span>
+                                            </div>
+                                            <p class="small mb-0 text-secondary px-2">{{reply.comment}}</p>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

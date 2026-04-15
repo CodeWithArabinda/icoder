@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %} Contact {% endblock title %}
+{% block contactactive %} active {% endblock %}
+
+{% block body %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="glass-card p-4 p-md-5">
+        <div class="text-center mb-4">
+          <span class="blog-tag">Support</span>
+          <h2 class="fw-bold">Contact Admin</h2>
+          <p class="text-secondary small">Send a message to the guardians of the realm.</p>
+        </div>
+
+        <form action="/contact" method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="name" class="form-label small text-secondary">Your Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label small text-secondary">Email Address</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+            <div class="form-text tiny text-secondary mt-1">We'll keep your soul's address safe.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="phone" class="form-label small text-secondary">Phone Number</label>
+            <input type="tel" class="form-control" id="phone" name="phone">
+          </div>
+
+          <div class="mb-4">
+            <label for="content" class="form-label small text-secondary">Description</label>
+            <textarea class="form-control" name="content" id="content" rows="4" placeholder="How can we help you?"
+              required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-premium w-100 py-3">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

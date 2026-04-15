@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} Home {% endblock title %}
+{% block homeactive %} active {% endblock %}
+
+{% block body %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <span class="blog-tag mb-3">Welcome to the realm of mythics</span>
+        <h1 class="hero-title">Explore the <br><span class="text-primary">Immortal</span> Design.</h1>
+        <p class="hero-subtitle">The virtual reality of a mythical mystic world filled with dungeons, jungles, and
+          mystic creatures. Level up your knowledge through our curated articles.</p>
+        <div class="d-flex gap-3">
+          <a href="/blog" class="btn btn-premium btn-lg px-4">Enter the Game</a>
+          <a href="/about" class="btn btn-outline-premium btn-lg px-4">Our History</a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="animate-float">
+          <div class="glass-card p-4 text-center">
+            <i class="fas fa-dragon fa-10x mb-4 text-primary opacity-50"></i>
+            <h5>Mystic Intelligence</h5>
+            <p class="small text-secondary m-0">Powered by ancient technology</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5">
+      <div>
+        <span class="blog-tag">Curated Articles</span>
+        <h2 class="mb-0">Popular Blogposts</h2>
+      </div>
+      <a href="/blog" class="text-primary text-decoration-none fw-bold">View all articles <i
+          class="fas fa-arrow-right ms-1"></i></a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="glass-card p-4 blog-card">
+          <div class="bg-dark rounded-4 mb-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+            <i class="fas fa-shield-halved fa-5x text-secondary opacity-25"></i>
+          </div>
+          <span class="blog-tag">World</span>
+          <h4 class="mb-3">Featured Post</h4>
+          <p class="text-secondary small mb-4">Discover the hidden secrets of the mythical coding realms and how to
+            survive the dungeons of complex algorithms.</p>
+          <div class="mt-auto d-flex justify-content-between align-items-center">
+            <span class="blog-date">Feb 24, 2026</span>
+            <a href="#" class="btn btn-outline-premium btn-sm rounded-pill px-3">Read More</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="glass-card p-4 blog-card border-primary border-opacity-25"
+          style="background: linear-gradient(135deg, rgba(131, 56, 236, 0.1), rgba(0, 0, 0, 0.6));">
+          <div class="bg-dark rounded-4 mb-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+            <i class="fas fa-scroll fa-5x text-primary opacity-25"></i>
+          </div>
+          <span class="blog-tag text-white">Mystic Guide</span>
+          <h4 class="mb-3">The Ancient Scroll</h4>
+          <p class="text-secondary small mb-4">The sacred texts of Python and JavaScript have been unearthed. Learn the
+            spells to master your code.</p>
+          <div class="mt-auto d-flex justify-content-between align-items-center">
+            <span class="blog-date text-white-50">Feb 22, 2026</span>
+            <a href="#" class="btn btn-premium btn-sm rounded-pill px-3">Discover</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 d-md-none d-lg-block">
+        <div class="glass-card p-4 blog-card">
+          <div class="bg-dark rounded-4 mb-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+            <i class="fas fa-wand-sparkles fa-5x text-secondary opacity-25"></i>
+          </div>
+          <span class="blog-tag">Magic</span>
+          <h4 class="mb-3">UI Enchantments</h4>
+          <p class="text-secondary small mb-4">Mastering the art of CSS level magic to create interfaces that wow the
+            mortal users of the web.</p>
+          <div class="mt-auto d-flex justify-content-between align-items-center">
+            <span class="blog-date">Feb 20, 2026</span>
+            <a href="#" class="btn btn-outline-premium btn-sm rounded-pill px-3">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
